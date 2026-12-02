@@ -1,0 +1,33 @@
+name: ofek planner
+description: Household wealth and plan engine for a private finance assistant (private image)
+version: "0.1.0"
+slug: ofek_planner
+url: https://github.com/shaiu/ha-apps
+arch:
+  - amd64
+  - aarch64
+stage: experimental
+image: ghcr.io/shaiu/ofek-planner
+ports:
+  5008/tcp: 8508
+ports_description:
+  5008/tcp: Planner HTTP API (bearer token, plus Cloudflare Access when set)
+map:
+  - type: app_config
+    read_only: false
+options:
+  planner_token: ""
+  access_team_domain: ""
+  access_aud: ""
+  curator_url: ""
+  curator_token: ""
+  ibkr_flex_token: ""
+  ibkr_flex_query_id: ""
+schema:
+  planner_token: password
+  access_team_domain: str?
+  access_aud: str?
+  curator_url: str?
+  curator_token: password?
+  ibkr_flex_token: password?
+  ibkr_flex_query_id: str?
