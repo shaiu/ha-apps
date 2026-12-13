@@ -1,6 +1,6 @@
 name: ofek planner
 description: Household wealth and plan engine for a private finance assistant (private image)
-version: "0.2.0"
+version: "0.3.0"
 slug: ofek_planner
 url: https://github.com/shaiu/ha-apps
 arch:
