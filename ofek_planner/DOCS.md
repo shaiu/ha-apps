@@ -55,6 +55,23 @@ It is part of the app's backup.
 The planner reads every file on every request. A file that fails its checks is refused with
 `500 data_damaged`, naming the file and the line, and is never half-read.
 
+## Screens in the sidebar
+
+The app also serves its screens (Overview, Annual table, Scenarios, Assumptions, Config JSON and
+the setup wizard) inside Home Assistant. Turn on **Show in sidebar** on the app's **Info** page, or
+use **Open web UI**. Home Assistant signs you in, so the screens need no planner token, and they
+work wherever you can open Home Assistant.
+
+The screens read and write the same `config.json` the API does. Edits stay in a draft in your
+browser until you choose **Save to Home Assistant**: the list of changes is shown first, and only
+**Confirm save** writes. If the config changed on the app since the page loaded, the save is
+refused and nothing is written; reload to see the newer config. The config each save replaced is
+kept in `history/`.
+
+The screens answer only through Home Assistant: their port is not mapped to the host.
+A draft is kept in that browser until it is saved or discarded. On a shared screen, such as a wall
+tablet, discard a draft you do not save.
+
 ## HTTP API
 
 Host port 8508 by default (port 5008 inside the app), all routes under `/v1`. `GET /v1/health`
